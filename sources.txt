@@ -1,22 +1,46 @@
-# Nguồn blocklist. Chỉ nhận những danh sách có giấy phép CHO PHÉP phát hành lại,
-# vì kho này là public và hosts.txt là bản gộp phân phối tiếp.
-#   AdGuard DNS filter   — GPL-3.0
-#   AdAway               — CC BY 3.0
-#   StevenBlack/hosts    — MIT
-#   hostsVN              — MIT
-#   HaGeZi Multi PRO     — GPL-3.0
-# Định dạng hosts (0.0.0.0 domain) và AdBlock (||domain^) đều được hiểu.
+# Nguồn blocklist. Chỉ nhận những danh sách có giấy phép CHO PHÉP phát hành lại
+# và tương thích GPL-3.0, vì kho này là public và hosts.txt là bản gộp phân phối tiếp.
+#   AdGuard DNS filter                  — GPL-3.0
+#   StevenBlack/hosts                   — MIT
+#   hostsVN (chính + Threat + Gambling) — MIT
+#   VNM: ABPVN List                     — GPL-3.0
+#   HaGeZi Multi PRO & TIF Mini         — GPL-3.0
+#   uBlock₀ filters – Badware risks     — GPL-3.0
+#   Scam Blocklist by DurableNapkin     — MIT
+# Định dạng hosts (0.0.0.0 domain), AdBlock (||domain^) và domain trần đều được hiểu.
+
+# --- Quảng cáo & theo dõi toàn cầu ---
 https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt
-https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt
 https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
-https://raw.githubusercontent.com/bigdargon/hostsVN/master/hosts
+
 # HaGeZi Multi PRO, bản hosts ĐÃ DÀN TÊN CON (adlist RouterOS chỉ chặn đúng tên được
-# liệt kê, không chặn tên con, nên KHÔNG dùng bản wildcard/onlydomains). Kho GitHub
-# của HaGeZi không còn thư mục hosts/, jsDelivr trả 403 -> lấy từ mirror chính thức.
+# liệt kê, không chặn tên con, nên KHÔNG dùng bản wildcard/onlydomains cho danh sách
+# quảng cáo chung). Kho GitHub HaGeZi không còn thư mục hosts/, jsDelivr trả 403 ->
+# lấy từ mirror GitLab chính thức.
 https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/hosts/pro.txt
 
-# ĐÃ BỎ — Malicious URL Blocklist (URLhaus, abuse.ch):
-# https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt
-# abuse.ch đòi Auth-Key và chỉ cho dùng "free of charge under fair use", KHÔNG
-# có giấy phép cho phát hành lại. Dùng trực tiếp trong AdGuard Home thì được
-# (không tái phân phối); gộp vào kho public thì không có cơ sở pháp lý.
+# --- Việt Nam (quảng cáo, lừa đảo, cá độ) ---
+https://raw.githubusercontent.com/bigdargon/hostsVN/master/hosts
+https://raw.githubusercontent.com/bigdargon/hostsVN/master/extensions/threat/hosts
+https://raw.githubusercontent.com/bigdargon/hostsVN/master/extensions/gambling/hosts-VN
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_16.txt
+
+# --- Bảo mật: mã độc, phishing, lừa đảo ---
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_50.txt
+https://raw.githubusercontent.com/durablenapkin/scamblocklist/master/hosts.txt
+
+# HaGeZi Threat Intelligence Feeds bản Mini (~126k tên, domain trần): bù khoảng trống
+# chống malware/phishing/C2 sau khi bỏ URLhaus, vẫn vừa vặn cache 80 MB của hEX S
+# (bản hosts/tif.txt đầy đủ tới ~930k tên sẽ làm tràn RAM hEX S). Đa số tên miền TIF
+# là tên miền độc lập nên bản onlydomains vẫn hiệu quả trên RouterOS.
+https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/tif.mini-onlydomains.txt
+
+# --- ĐÃ BỎ / CỐ Ý LOẠI TRỪ (chi tiết xem CREDITS.md) ---
+# - AdAway (filter_2.txt): ngừng cập nhật từ 21/11/2023 và đã bị AdGuard gỡ khỏi
+#   Registry; bản sống adaway.org/hosts.txt trùng 100% với StevenBlack + HaGeZi PRO.
+# - Malicious URL Blocklist (URLhaus / abuse.ch, filter_11): fair use, không cho tái phân phối.
+# - Phishing Army (filter_18): dữ liệu tổng hợp phi thương mại, không tương thích GPL-3.0.
+# - Phishing URL Blocklist (malware-filter, filter_30): nguồn OpenPhish cấm dùng thương mại.
+# - DandelionSprout Anti-Malware (filter_12): giấy phép tuỳ biến, không tương thích GPL-3.0.
+# - ShadowWhisperer Malware/Scam: chặn nhầm facebook.com.vn và laban.vn.
+# - HaGeZi TIF full (hosts/tif.txt): ~930k tên -> vượt ngưỡng cache 80 MB trên hEX S.
